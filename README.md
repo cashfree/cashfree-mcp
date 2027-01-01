@@ -176,6 +176,17 @@ Cashfree MCP has the following tools available, grouped by the product category
 | **simulate-payment**                                     | Simulate payment for testing. Requires prior order creation                                        |
 | **fetch-simulation**                                     | Fetch simulated payment details                                                                    |
 
+#### Checking a refund after a timeout
+
+If `create-refund` times out, use `get-refund` with the original `order_id`
+and merchant `refund_id`. Cashfree's `cf_refund_id` is a separate identifier.
+
+For example, suppose order `order42` has two partial refunds of 50.00 each.
+If `refundA` succeeded and the call for `refundB` timed out, look up `order42` and
+`refundB`. Check the returned `refund_status` for that request. A `PENDING`
+status means the refund is still in progress. If the lookup is inconclusive,
+keep the outcome unknown and avoid issuing another refund on that basis.
+
 ### Payouts
 
 | Tool Name                        | Description                                                                      |
