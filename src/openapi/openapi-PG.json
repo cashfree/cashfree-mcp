@@ -16553,7 +16553,7 @@
             }
           }
         },
-        "description": "Use this API to initiate refunds.",
+        "description": "Initiate a refund. Keep the merchant refund_id. If the request times out, check get-refund with the original order_id and refund_id before considering another refund.",
         "tags": [
           "Refunds"
         ],
@@ -16780,7 +16780,7 @@
         "x-mcp": {
           "enabled": true
         },
-        "description": "Use this API to fetch a specific refund processed on your Cashfree Account.",
+        "description": "Check refund_status for one refund using the original order_id and merchant refund_id. A PENDING status does not confirm completion.",
         "tags": [
           "Refunds"
         ],
@@ -16820,7 +16820,7 @@
           {
             "in": "path",
             "name": "refund_id",
-            "description": "Refund Id of the refund you want to fetch.",
+            "description": "Merchant refund_id supplied to create-refund, distinct from the Cashfree-generated cf_refund_id.",
             "required": true,
             "example": "some-refund-id",
             "schema": {
